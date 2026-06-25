@@ -1,0 +1,6 @@
+{
+  "name": "Premium IPTV",
+  "description": "A premium high-performance pure IPTV media player for Mobile, Android TV, and Fire TV, supporting up to 40,000 channels with seamless caching, offline EPG, and zero-lag indexing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
