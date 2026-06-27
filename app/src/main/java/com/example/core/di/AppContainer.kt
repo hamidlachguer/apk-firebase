@@ -17,7 +17,7 @@ class AppContainer(private val context: Context) {
             AppDatabase::class.java,
             "premium_iptv.db"
         )
-        .fallbackToDestructiveMigration()
+        .fallbackToDestructiveMigration(dropAllTables = true)
         .build()
     }
 

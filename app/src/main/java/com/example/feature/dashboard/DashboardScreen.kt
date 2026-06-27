@@ -94,6 +94,7 @@ import com.example.core.database.entity.ChannelEntity
 import com.example.core.ui.AdaptiveContainer
 import com.example.core.ui.DeviceFormFactor
 import com.example.core.ui.GlowCircle
+import com.example.core.ui.SearchBarComponent
 import com.example.core.ui.ScreenClassifier
 import com.example.core.ui.WindowSizeCategory
 import com.example.core.ui.glassmorphic
@@ -811,31 +812,12 @@ fun DashboardHeader(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        OutlinedTextField(
+        SearchBarComponent(
             value = searchQuery,
             onValueChange = onSearchChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("search_input"),
-            placeholder = { Text("Recherche instantanée...", color = Color.Gray) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.LightGray) },
-            trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { onSearchChange("") }) {
-                        Icon(Icons.Default.Clear, contentDescription = "Clear", tint = Color.LightGray)
-                    }
-                }
-            },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                focusedContainerColor = Color(0xFF1E222B),
-                unfocusedContainerColor = Color(0xFF161A22),
-                focusedBorderColor = Color(0xFF0066FF),
-                unfocusedBorderColor = Color.Transparent
-            ),
-            shape = RoundedCornerShape(12.dp),
-            singleLine = true
+            placeholder = "Recherche instantanée...",
+            modifier = Modifier.fillMaxWidth(),
+            testTag = "search_input"
         )
 
         AnimatedVisibility(visible = importStatus is M3uParser.ParseStatus.Progress) {

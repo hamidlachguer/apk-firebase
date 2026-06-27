@@ -90,6 +90,7 @@ import com.example.core.ui.DeviceFormFactor
 import com.example.core.ui.ScreenClassifier
 import com.example.core.ui.WindowSizeCategory
 import com.example.core.ui.glassmorphic
+import com.example.core.ui.SearchBarComponent
 import com.example.feature.dashboard.DashboardViewModel
 import com.example.ui.theme.MyApplicationTheme
 import kotlinx.coroutines.launch
@@ -191,31 +192,12 @@ fun ContentScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            OutlinedTextField(
+                            SearchBarComponent(
                                 value = searchQuery,
                                 onValueChange = { viewModel.setSearchQuery(it) },
-                                modifier = Modifier
-                                    .width(if (isMobile) 160.dp else 260.dp)
-                                    .testTag("channel_search"),
-                                placeholder = { Text("Rechercher...", color = Color.Gray, fontSize = 12.sp) },
-                                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(16.dp)) },
-                                trailingIcon = {
-                                    if (searchQuery.isNotEmpty()) {
-                                        IconButton(onClick = { viewModel.setSearchQuery("") }) {
-                                            Icon(Icons.Default.Clear, contentDescription = "Effacer", tint = Color.LightGray, modifier = Modifier.size(16.dp))
-                                        }
-                                    }
-                                },
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedTextColor = Color.White,
-                                    unfocusedTextColor = Color.White,
-                                    focusedContainerColor = Color(0xFF1E222B),
-                                    unfocusedContainerColor = Color(0xFF161A22),
-                                    focusedBorderColor = Color(0xFF0066FF),
-                                    unfocusedBorderColor = Color.Transparent
-                                ),
-                                shape = RoundedCornerShape(10.dp),
-                                singleLine = true
+                                placeholder = "Rechercher...",
+                                modifier = Modifier.width(if (isMobile) 160.dp else 260.dp),
+                                testTag = "channel_search"
                             )
 
                             // Mobile-only bottom sheet category filter trigger
